@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAIN Score Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .result-card-low {
+            background-color: #dcfce7; /* Green */
+            border-left-color: #22c55e;
+        }
+        .result-card-moderate {
+            background-color: #fef9c3; /* Yellow */
+            border-left-color: #f59e0b;
+        }
+        .result-card-high {
+            background-color: #fee2e2; /* Red */
+            border-left-color: #ef4444;
+        }
+        .question-group .error-message {
+            display: none;
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+        .question-group.invalid .error-message {
+            display: block;
+        }
+        .question-group.invalid .question-card {
+            border-color: #ef4444;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4">
+
+    <main class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg w-full max-w-2xl">
+        
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">BRAIN Score Calculator</h1>
+            <p class="text-gray-600 mt-2">A clinical tool to predict significant bleeding events in Traumatic Brain Injury (TBI).</p>
+        </div>
+
+        <div class="space-y-6" id="calculator-form">
+            
+            <!-- B - Bleeding Diathesis -->
+            <div class="question-group" id="group-b">
+                <div class="question-card border border-gray-200 p-5 rounded-lg">
+                    <h2 class="text-xl font-semibold text-gray-700 mb-4 border-b pb-2">B - Bleeding Diathesis (ROTEM)</h2>
+                    <div class="space-y-4">
+                        <!-- Question 1 -->
+                        <div>
+                            <label class="font-medium text-gray-700">1. Is FIBTEM A5 &lt; 9 mm?</label>
+                            <div class="flex items-center space-x-4 mt-2">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="fibtem" value="yes" class="form-radio text-blue-600">
+                                    <span>Yes</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="fibtem" value="no" class="form-radio text-blue-600">
+                                    <span>No</span>
+                                </label>
+                            </div>
+                        </div>
+                        <!-- Question 2 -->
+                        <div>
+                            <label class="font-medium text-gray-700">2. Is EXTEM A5 &lt; 35 mm?</label>
+                            <div class="flex items-center space-x-4 mt-2">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="extem" value="yes" class="form-radio text-blue-600">
+                                    <span>Yes</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="extem" value="no" class="form-radio text-blue-600">
+                                    <span>No</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="error-message">Please answer all questions in this section.</p>
+            </div>
+
+            <!-- R - Radiological Severity -->
+            <div class="question-group" id="group-r">
+                <div class="question-card border border-gray-200 p-5 rounded-lg">
+                    <h2 class="text-xl font-semibold text-gray-700 mb-4 border-b pb-2">R - Radiological Severity</h2>
+                    <div class="space-y-4">
+                        <!-- Question 3 -->
+                        <div>
+                            <label for="rotterdam_score" class="font-medium text-gray-700">3. Rotterdam CT Score (1-6)</label>
+                            <input type="number" id="rotterdam_score" name="rotterdam_score" min="1" max="6" class="mt-2 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm p-2">
+                        </div>
+                        <!-- Question 4 -->
+                        <div>
+                            <label for="contusion_index" class="font-medium text-gray-700">4. Contusion Index (0-9)</label>
+                            <input type="number" id="contusion_index" name="contusion_index" min="0" max="9" class="mt-2 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm p-2">
+                        </div>
+                    </div>
+                </div>
+                 <p class="error-message">Please enter valid scores for this section.</p>
+            </div>
+
+            <!-- A - Anemia & Admission GCS -->
+            <div class="question-group" id="group-a">
+                <div class="question-card border border-gray-200 p-5 rounded-lg">
+                    <h2 class="text-xl font-semibold text-gray-700 mb-4 border-b pb-2">A - Anemia & Admission GCS</h2>
+                    <div class="space-y-4">
+                        <!-- Question 5 -->
+                        <div>
+                            <label class="font-medium text-gray-700">5. Is the admission GCS &lt;= 8?</label>
+                            <div class="flex items-center space-x-4 mt-2">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="gcs" value="yes" class="form-radio text-blue-600">
+                                    <span>Yes</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="gcs" value="no" class="form-radio text-blue-600">
+                                    <span>No</span>
+                                </label>
+                            </div>
+                        </div>
+                        <!-- Question 6 -->
+                        <div>
+                            <label class="font-medium text-gray-700">6. Is the pre-operative Hemoglobin &lt; 10 g/dL?</label>
+                            <div class="flex items-center space-x-4 mt-2">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="hemoglobin" value="yes" class="form-radio text-blue-600">
+                                    <span>Yes</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="hemoglobin" value="no" class="form-radio text-blue-600">
+                                    <span>No</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="error-message">Please answer all questions in this section.</p>
+            </div>
+
+            <!-- Calculate Button -->
+            <button id="calculate-btn" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-300 text-lg">
+                Calculate Score
+            </button>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results-section" class="mt-8 hidden">
+             <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Results</h2>
+            </div>
+            <div id="result-card" class="p-6 rounded-lg border-l-4">
+                <p class="text-lg font-semibold text-gray-800">Total BRAIN Score: 
+                    <span id="total-score" class="text-3xl font-bold text-blue-600"></span>
+                </p>
+                <div class="mt-4">
+                    <p class="text-lg font-semibold text-gray-800">Risk Category: 
+                        <span id="risk-category" class="font-bold"></span>
+                    </p>
+                    <p class="mt-3 text-gray-700">
+                        <strong class="font-semibold">Clinical Implication:</strong> 
+                        <span id="implication"></span>
+                    </p>
+                </div>
+            </div>
+             <button id="reset-btn" class="w-full mt-6 bg-gray-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors duration-300">
+                Reset Calculator
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        const calculateBtn = document.getElementById('calculate-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const resultsSection = document.getElementById('results-section');
+        const form = document.getElementById('calculator-form');
+
+        // --- VALIDATION LOGIC ---
+        function validateForm() {
+            let isValid = true;
+            
+            // Clear previous errors
+            document.querySelectorAll('.question-group').forEach(group => {
+                group.classList.remove('invalid');
+            });
+
+            // Validate radio groups
+            const radioGroups = ['fibtem', 'extem', 'gcs', 'hemoglobin'];
+            radioGroups.forEach(name => {
+                const checked = document.querySelector(`input[name="${name}"]:checked`);
+                if (!checked) {
+                    isValid = false;
+                    const group = document.querySelector(`input[name="${name}"]`).closest('.question-group');
+                    group.classList.add('invalid');
+                }
+            });
+            
+            // Validate numeric inputs
+            const numericInputs = ['rotterdam_score', 'contusion_index'];
+            numericInputs.forEach(id => {
+                const input = document.getElementById(id);
+                if (input.value === '' || isNaN(parseFloat(input.value)) || parseFloat(input.value) < input.min || parseFloat(input.value) > input.max) {
+                    isValid = false;
+                    input.closest('.question-group').classList.add('invalid');
+                }
+            });
+
+            return isValid;
+        }
+
+
+        // --- CALCULATION LOGIC ---
+        calculateBtn.addEventListener('click', () => {
+            if (!validateForm()) {
+                // Scroll to the first error
+                const firstError = document.querySelector('.invalid');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
+            let score = 0;
+
+            // B - Bleeding Diathesis
+            if (document.querySelector('input[name="fibtem"]:checked').value === 'yes') score += 2;
+            if (document.querySelector('input[name="extem"]:checked').value === 'yes') score += 2;
+
+            // R - Radiological Severity
+            const rotterdamScore = parseFloat(document.getElementById('rotterdam_score').value);
+            if (rotterdamScore >= 4) score += 2;
+
+            const contusionIndex = parseFloat(document.getElementById('contusion_index').value);
+            if (contusionIndex >= 4) score += 1;
+
+            // A - Anemia & Admission GCS
+            if (document.querySelector('input[name="gcs"]:checked').value === 'yes') score += 1;
+            if (document.querySelector('input[name="hemoglobin"]:checked').value === 'yes') score += 1;
+
+            interpretScore(score);
+            form.classList.add('hidden');
+            resultsSection.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // --- INTERPRETATION LOGIC ---
+        function interpretScore(score) {
+            const totalScoreEl = document.getElementById('total-score');
+            const riskCategoryEl = document.getElementById('risk-category');
+            const implicationEl = document.getElementById('implication');
+            const resultCardEl = document.getElementById('result-card');
+            
+            let risk, implication, riskClass;
+
+            totalScoreEl.textContent = `${score} / 9`;
+
+            if (score <= 2) {
+                risk = "Low Risk";
+                riskClass = 'result-card-low';
+                riskCategoryEl.className = 'font-bold text-green-700';
+                implication = "Very low probability of a Significant Bleeding Event (SBE). The high Negative Predictive Value (99.0%) provides strong reassurance that a major hemorrhagic complication is unlikely.";
+            } else if (score >= 3 && score <= 6) {
+                risk = "Moderate Risk";
+                riskClass = 'result-card-moderate';
+                riskCategoryEl.className = 'font-bold text-yellow-700';
+                implication = "Significantly increased risk of SBE (34.5% probability). This score should prompt heightened vigilance, including closer monitoring and a lower threshold for repeat imaging or laboratory testing.";
+            } else { // score >= 7
+                risk = "High Risk";
+                riskClass = 'result-card-high';
+                riskCategoryEl.className = 'font-bold text-red-700';
+                implication = "Extremely high risk of SBE (>85% probability). The high Positive Predictive Value (88.0%) indicates this is a strong signal for immediate and aggressive intervention, including proactive hemostatic resuscitation.";
+            }
+            
+            resultCardEl.className = `p-6 rounded-lg border-l-4 ${riskClass}`;
+            riskCategoryEl.textContent = risk;
+            implicationEl.textContent = implication;
+        }
+
+        // --- RESET LOGIC ---
+        resetBtn.addEventListener('click', () => {
+            // Reset form fields
+             document.querySelectorAll('input[type="radio"]').forEach(radio => radio.checked = false);
+             document.querySelectorAll('input[type="number"]').forEach(input => input.value = '');
+
+            // Hide results and show form
+            resultsSection.classList.add('hidden');
+            form.classList.remove('hidden');
+
+             // Clear validation errors
+            document.querySelectorAll('.question-group').forEach(group => {
+                group.classList.remove('invalid');
+            });
+        });
+    </script>
+</body>
+</html>
